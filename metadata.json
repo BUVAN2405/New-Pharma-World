@@ -1,0 +1,7 @@
+{
+  "name": "NEW PHARMA WORLD",
+  "description": "Modern pharmaceutical medicine catalogue, discovery, cart, and instant invoicing platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
