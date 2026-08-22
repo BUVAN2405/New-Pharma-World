@@ -18,7 +18,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Low molecular weight heparin formulated for clinical anticoagulant therapy.",
-    storage: "Store between 15°C to 25°C. Do not freeze."
+    storage: "Store between 15°C to 25°C. Do not freeze.",
+    imageUrl: "https://images.unsplash.com/photo-1584516150909-c43483ee7932?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 2,
@@ -34,7 +35,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Standardized low molecular weight heparin in safety-lock pre-filled syringe.",
-    storage: "Store below 25°C. Protect from direct light."
+    storage: "Store below 25°C. Protect from direct light.",
+    imageUrl: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 3,
@@ -50,7 +52,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "PFS anticoagulant preparation for critical and intensive care settings.",
-    storage: "Store between 2°C and 25°C. Do not freeze."
+    storage: "Store between 2°C and 25°C. Do not freeze.",
+    imageUrl: "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 4,
@@ -66,7 +69,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "High-potency enoxaparin multi-dose presentation for intensive clinical use.",
-    storage: "Store at 2°C - 8°C. Protect from moisture."
+    storage: "Store at 2°C - 8°C. Protect from moisture.",
+    imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 5,
@@ -82,7 +86,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Low molecular weight heparin solution in graduated prefilled syringe.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 6,
@@ -98,7 +103,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Enoxaparin sodium injection formulated for cardiovascular patient management.",
-    storage: "Store at room temperature not exceeding 25°C."
+    storage: "Store at room temperature not exceeding 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584516150909-c43483ee7932?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 7,
@@ -114,7 +120,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Unfractionated heparin sodium solution for intravenous infusion or SC administration.",
-    storage: "Store below 30°C. Protect from light."
+    storage: "Store below 30°C. Protect from light.",
+    imageUrl: "https://images.unsplash.com/photo-1579165466791-788189711335?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 8,
@@ -130,7 +137,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "High-grade heparin sodium sterile solution for acute anticoagulant intervention.",
-    storage: "Store at 15°C to 25°C."
+    storage: "Store at 15°C to 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 9,
@@ -146,7 +154,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Sterile non-pyrogenic solution of nitroglycerin for intravenous infusion.",
-    storage: "Store below 25°C. Do not freeze."
+    storage: "Store below 25°C. Do not freeze.",
+    imageUrl: "https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 10,
@@ -162,7 +171,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Norepinephrine bitartrate injection for acute hypotensive emergency protocols.",
-    storage: "Store between 20°C and 25°C. Protect from light."
+    storage: "Store between 20°C and 25°C. Protect from light.",
+    imageUrl: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 11,
@@ -178,7 +188,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Inotropic agent dobutamine hydrochloride for cardiac inotropic support.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 12,
@@ -194,7 +205,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Class III antiarrhythmic agent for acute cardiac rhythm management.",
-    storage: "Store protected from light and heat below 25°C."
+    storage: "Store protected from light and heat below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 13,
@@ -210,7 +222,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Oral direct-acting P2Y12 platelet inhibitor for acute coronary syndrome.",
-    storage: "Store below 30°C."
+    storage: "Store below 30°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=80"
   },
 
   // ==========================================
@@ -230,7 +243,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Broad-spectrum triazole antifungal agent for systemic invasive fungal treatment.",
-    storage: "Store refrigerated at 2°C to 8°C."
+    storage: "Store refrigerated at 2°C to 8°C.",
+    imageUrl: "https://images.unsplash.com/photo-1579165466791-788189711335?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 15,
@@ -246,7 +260,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Oral extended-release posaconazole solid dosage form.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 16,
@@ -262,7 +277,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Sterile colistimethate sodium powder for intravenous reconstitution.",
-    storage: "Store below 25°C. Reconstituted solution must be used promptly."
+    storage: "Store below 25°C. Reconstituted solution must be used promptly.",
+    imageUrl: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 17,
@@ -278,7 +294,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "High-titer colistimethate sodium parenteral antibiotic formulation.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 18,
@@ -294,7 +311,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Sterile meropenem trihydrate carbapenem antibacterial formulation.",
-    storage: "Store below 25°C. Do not freeze."
+    storage: "Store below 25°C. Do not freeze.",
+    imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 19,
@@ -310,7 +328,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Broad-spectrum carbapenem for serious hospital-acquired infections.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1579165466791-788189711335?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 20,
@@ -326,7 +345,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "First-in-class glycylcycline antibiotic for complex multidrug-resistant pathogens.",
-    storage: "Store at 20°C to 25°C."
+    storage: "Store at 20°C to 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 21,
@@ -342,7 +362,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Lyophilized sterile tigecycline for infusion therapy.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 22,
@@ -358,7 +379,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Second-generation triazole antifungal for progressive fungal infections.",
-    storage: "Store at 15°C to 30°C."
+    storage: "Store at 15°C to 30°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 23,
@@ -374,7 +396,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Film-coated voriconazole oral therapeutic tablets.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 24,
@@ -390,7 +413,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Cyclic lipopeptide antibacterial agent targeting Gram-positive pathogens.",
-    storage: "Store refrigerated at 2°C to 8°C."
+    storage: "Store refrigerated at 2°C to 8°C.",
+    imageUrl: "https://images.unsplash.com/photo-1579165466791-788189711335?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 25,
@@ -406,7 +430,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Echinocandin class antifungal glucan synthesis inhibitor.",
-    storage: "Store refrigerated at 2°C to 8°C."
+    storage: "Store refrigerated at 2°C to 8°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 26,
@@ -422,7 +447,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Parenteral caspofungin acetate sterile formulation.",
-    storage: "Store at 2°C to 8°C."
+    storage: "Store at 2°C to 8°C.",
+    imageUrl: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800&auto=format&fit=crop&q=80"
   },
 
   // ==========================================
@@ -442,7 +468,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Calcineurin-inhibitor immunosuppressive oral capsule for organ transplant prophylaxis.",
-    storage: "Store below 25°C. Protect from moisture."
+    storage: "Store below 25°C. Protect from moisture.",
+    imageUrl: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 28,
@@ -458,7 +485,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Tacrolimus immunosuppressive maintenance oral therapy.",
-    storage: "Store in a cool dry place below 25°C."
+    storage: "Store in a cool dry place below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 29,
@@ -474,7 +502,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Low-dose tacrolimus titration capsule for precise patient dosing.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 30,
@@ -490,7 +519,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Inosine monophosphate dehydrogenase inhibitor immunosuppressant.",
-    storage: "Store below 30°C."
+    storage: "Store below 30°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 31,
@@ -506,7 +536,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Mycophenolate mofetil film-coated tablets for transplant immunosuppression.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 32,
@@ -522,7 +553,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Microemulsion formulation of cyclosporine for enhanced oral bioavailability.",
-    storage: "Store below 25°C. Do not freeze."
+    storage: "Store below 25°C. Do not freeze.",
+    imageUrl: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 33,
@@ -538,7 +570,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "mTOR proliferation signal inhibitor for organ transplant allograft protection.",
-    storage: "Store below 30°C. Protect from light and moisture."
+    storage: "Store below 30°C. Protect from light and moisture.",
+    imageUrl: "https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 34,
@@ -554,7 +587,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Selective immunosuppressive agent for renal and cardiac post-transplant regimens.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=80"
   },
 
   // ==========================================
@@ -574,7 +608,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Pasteurized human plasma protein fraction for colloid osmotic pressure stabilization.",
-    storage: "Store between 2°C and 25°C. Protect from light."
+    storage: "Store between 2°C and 25°C. Protect from light.",
+    imageUrl: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 36,
@@ -590,7 +625,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Human albumin sterile non-pyrogenic IV infusion.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 37,
@@ -606,7 +642,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Proton pump inhibitor for intravenous suppression of gastric acid secretion.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 38,
@@ -622,7 +659,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Lyophilized pantoprazole sodium sterile powder for injection.",
-    storage: "Store below 25°C. Protect from light."
+    storage: "Store below 25°C. Protect from light.",
+    imageUrl: "https://images.unsplash.com/photo-1579165466791-788189711335?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 39,
@@ -638,7 +676,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Ready-to-use paracetamol sterile infusion solution for acute pain and fever management.",
-    storage: "Store below 30°C. Do not freeze."
+    storage: "Store below 30°C. Do not freeze.",
+    imageUrl: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 40,
@@ -654,7 +693,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "5-HT3 receptor antagonist for clinical antiemetic management.",
-    storage: "Store below 30°C. Protect from light."
+    storage: "Store below 30°C. Protect from light.",
+    imageUrl: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 41,
@@ -670,7 +710,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Antiepileptic infusion concentrate for acute neurological seizure control.",
-    storage: "Store between 20°C to 25°C."
+    storage: "Store between 20°C to 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 42,
@@ -686,7 +727,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Mucolytic and cellular antioxidant intravenous / nebulization solution.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&auto=format&fit=crop&q=80"
   },
   {
     id: 43,
@@ -702,7 +744,8 @@ export const MEDICINES_DATASET: Medicine[] = [
     requiresPrescription: true,
     inStock: true,
     neutralDescription: "Centrally acting analgesic sterile solution for hospital use.",
-    storage: "Store below 25°C."
+    storage: "Store below 25°C.",
+    imageUrl: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&auto=format&fit=crop&q=80"
   }
 ];
 

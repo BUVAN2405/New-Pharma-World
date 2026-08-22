@@ -1,8 +1,9 @@
 import React from 'react';
-import { ShoppingBag, Plus, Check } from 'lucide-react';
+import { ShoppingBag, Plus, Check, Edit3 } from 'lucide-react';
 import { Medicine } from '../types';
 import { formatCurrency, calculateDiscount } from '../utils/formatters';
 import { useCart } from '../context/CartContext';
+import { useAdmin } from '../context/AdminContext';
 import { MedicineImage } from './MedicineImage';
 
 interface MedicineCardProps {
@@ -15,12 +16,18 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
   onSelectProduct,
 }) => {
   const { addToCart, getItemQuantity } = useCart();
+  const { isAdminLoggedIn, openEditModal } = useAdmin();
   const quantityInCart = getItemQuantity(medicine.id);
   const { discountPercentage } = calculateDiscount(medicine.mrp, medicine.rate);
 
   const handleAddToCartClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     addToCart(medicine, 1);
+  };
+
+  const handleAdminEditClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    openEditModal(medicine);
   };
 
   return (
@@ -43,11 +50,25 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
           <span className="truncate">
             {medicine.brandName} | {medicine.category.split('&')[0].trim()}
           </span>
-          {discountPercentage > 0 && (
-            <span className="shrink-0 text-[10px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded border border-teal-100">
-              {discountPercentage}% OFF
-            </span>
-          )}
+          <div className="flex items-center gap-1 shrink-0">
+            {discountPercentage > 0 && (
+              <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded border border-teal-100">
+                {discountPercentage}% OFF
+              </span>
+            )}
+            {/* Quick Admin Edit Trigger Button */}
+            {isAdminLoggedIn && (
+              <button
+                type="button"
+                onClick={handleAdminEditClick}
+                className="p-1 rounded-md bg-slate-900 text-teal-300 hover:bg-slate-800 transition-colors shadow-2xs cursor-pointer"
+                title="Edit Product Information & Packaging Visuals"
+                id={`admin-edit-card-btn-${medicine.id}`}
+              >
+                <Edit3 className="w-3 h-3" />
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Product Visual Container with Real Pharma Image */}

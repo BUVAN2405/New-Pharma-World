@@ -9,9 +9,13 @@ import {
   Pill, 
   Info, 
   PhoneCall,
-  ArrowRight
+  ArrowRight,
+  KeyRound,
+  Lock,
+  Sparkles
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAdmin } from '../context/AdminContext';
 import { formatCurrency } from '../utils/formatters';
 
 interface HeaderProps {
@@ -30,6 +34,7 @@ export const Header: React.FC<HeaderProps> = ({
   setSearchQuery,
 }) => {
   const { totalItems, subtotal, setIsCartOpen } = useCart();
+  const { isAdminLoggedIn, openAuthModal, openAdminDashboard } = useAdmin();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -37,6 +42,14 @@ export const Header: React.FC<HeaderProps> = ({
     if (e.key === 'Enter') {
       onSearchSubmit(searchQuery);
       setIsSearchOpen(false);
+    }
+  };
+
+  const handleAdminClick = () => {
+    if (isAdminLoggedIn) {
+      openAdminDashboard();
+    } else {
+      openAuthModal();
     }
   };
 
@@ -133,22 +146,48 @@ export const Header: React.FC<HeaderProps> = ({
             </nav>
           </div>
 
-          {/* Right Area: Search & Cart Pill */}
-          <div className="flex items-center gap-1.5 sm:gap-4 lg:gap-6">
+          {/* Right Area: Search, Admin Button & Cart Pill */}
+          <div className="flex items-center gap-1.5 sm:gap-3 lg:gap-4">
             
             {/* Desktop Search Field - Clean Pill */}
-            <div className="hidden sm:flex items-center relative w-56 md:w-64 lg:w-72">
+            <div className="hidden sm:flex items-center relative w-48 md:w-56 lg:w-64">
               <Search className="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Search medicine, brand or salt..."
+                placeholder="Search medicine, salt..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearchKeyPress}
-                className="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-500 transition-all outline-none"
+                className="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-500 transition-all outline-none"
                 id="header-search-input"
               />
             </div>
+
+            {/* Admin Management Trigger Button */}
+            <button
+              onClick={handleAdminClick}
+              className={`flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+                isAdminLoggedIn
+                  ? 'bg-slate-900 text-teal-300 border-slate-700 hover:bg-slate-800 shadow-2xs'
+                  : 'bg-slate-50 text-slate-700 border-slate-200/80 hover:bg-slate-100 hover:border-slate-300'
+              }`}
+              id="header-admin-btn"
+              title={isAdminLoggedIn ? 'Open Admin Control Portal' : 'Admin Login (Manage Catalogue & Photos)'}
+            >
+              {isAdminLoggedIn ? (
+                <>
+                  <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
+                  <span className="hidden sm:inline">Admin Portal</span>
+                  <span className="sm:hidden">Admin</span>
+                </>
+              ) : (
+                <>
+                  <Lock className="w-3.5 h-3.5 text-slate-500" />
+                  <span className="hidden sm:inline">Admin Login</span>
+                  <span className="sm:hidden">Admin</span>
+                </>
+              )}
+            </button>
 
             {/* Mobile Search Toggle */}
             <button
@@ -223,6 +262,26 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2 shadow-xl animate-in fade-in duration-150">
+          
+          {/* Mobile Admin Link Button */}
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              handleAdminClick();
+            }}
+            className={`w-full flex items-center justify-between p-3 rounded-xl text-sm font-semibold transition-colors ${
+              isAdminLoggedIn
+                ? 'bg-slate-900 text-teal-300'
+                : 'bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <KeyRound className={`w-4 h-4 ${isAdminLoggedIn ? 'text-teal-400' : 'text-teal-600'}`} />
+              <span>{isAdminLoggedIn ? 'Admin Portal (Active)' : 'Admin Login & Management'}</span>
+            </div>
+            <ArrowRight className="w-4 h-4 text-slate-400" />
+          </button>
+
           <button
             onClick={() => {
               onNavigate('catalogue');

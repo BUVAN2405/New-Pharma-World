@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { CartProvider, useCart } from './context/CartContext';
+import { CartProvider } from './context/CartContext';
+import { AdminProvider, useAdmin } from './context/AdminContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { CategoryGrid } from './components/CategoryGrid';
@@ -16,7 +17,8 @@ import { DemoOrderConfirmation } from './components/DemoOrderConfirmation';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { MEDICINES_DATASET } from './data/medicines';
+import { AdminLoginModal } from './components/AdminLoginModal';
+import { AdminDashboard } from './components/AdminDashboard';
 import { Medicine, FilterState, DemoOrder, ToastMessage } from './types';
 import { 
   getCategoriesWithStats, 
@@ -29,14 +31,15 @@ interface AppContentProps {
 }
 
 export function AppContent({ onShowToast }: AppContentProps) {
+  const { medicines } = useAdmin();
   const [currentView, setCurrentView] = useState<'home' | 'catalogue' | 'checkout' | 'confirmation'>('home');
   const [selectedProduct, setSelectedProduct] = useState<Medicine | null>(null);
   const [lastOrder, setLastOrder] = useState<DemoOrder | null>(null);
 
-  // Calculate master metadata
-  const priceBounds = useMemo(() => getPriceRange(MEDICINES_DATASET), []);
-  const categoryStats = useMemo(() => getCategoriesWithStats(MEDICINES_DATASET), []);
-  const saltStats = useMemo(() => getUniqueSaltsWithCount(MEDICINES_DATASET), []);
+  // Calculate master dynamic metadata from admin context
+  const priceBounds = useMemo(() => getPriceRange(medicines), [medicines]);
+  const categoryStats = useMemo(() => getCategoriesWithStats(medicines), [medicines]);
+  const saltStats = useMemo(() => getUniqueSaltsWithCount(medicines), [medicines]);
 
   // Central filter state for catalogue
   const [filters, setFilters] = useState<FilterState>({
@@ -112,6 +115,12 @@ export function AppContent({ onShowToast }: AppContentProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Sync selectedProduct if it's updated in the background
+  const activeSelectedProduct = useMemo(() => {
+    if (!selectedProduct) return null;
+    return medicines.find((m) => m.id === selectedProduct.id) || selectedProduct;
+  }, [medicines, selectedProduct]);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFA] text-slate-800 overflow-x-hidden">
       
@@ -138,7 +147,7 @@ export function AppContent({ onShowToast }: AppContentProps) {
               }}
             />
 
-            {/* 2. Health Categories (2-column desktop grid) */}
+            {/* 2. Health Categories (2x2 grid with dedicated vector artwork) */}
             <CategoryGrid
               categories={categoryStats}
               onSelectCategory={handleSelectCategory}
@@ -147,7 +156,7 @@ export function AppContent({ onShowToast }: AppContentProps) {
 
             {/* 3. Featured Medicines */}
             <FeaturedMedicines
-              medicines={MEDICINES_DATASET}
+              medicines={medicines}
               onSelectProduct={(med) => setSelectedProduct(med)}
               onViewAll={() => handleNavigate('catalogue')}
             />
@@ -176,7 +185,7 @@ export function AppContent({ onShowToast }: AppContentProps) {
 
         {currentView === 'catalogue' && (
           <MedicineCatalogue
-            medicines={MEDICINES_DATASET}
+            medicines={medicines}
             filters={filters}
             onFilterChange={handleFilterChange}
             onResetFilters={handleResetFilters}
@@ -206,10 +215,10 @@ export function AppContent({ onShowToast }: AppContentProps) {
       />
 
       {/* Product Details Modal */}
-      {selectedProduct && (
+      {activeSelectedProduct && (
         <ProductDetailsModal
-          medicine={selectedProduct}
-          allMedicines={MEDICINES_DATASET}
+          medicine={activeSelectedProduct}
+          allMedicines={medicines}
           onClose={() => setSelectedProduct(null)}
           onSelectAlternative={(altMed) => setSelectedProduct(altMed)}
         />
@@ -224,6 +233,12 @@ export function AppContent({ onShowToast }: AppContentProps) {
 
       {/* Floating WhatsApp & Direct Dial Support Widget */}
       <WhatsAppButton />
+
+      {/* Admin Authentication Modal */}
+      <AdminLoginModal />
+
+      {/* Admin Control Portal & Management Dashboard */}
+      <AdminDashboard />
 
     </div>
   );
@@ -245,10 +260,11 @@ export default function App() {
   };
 
   return (
-    <CartProvider onToast={handleToast}>
-      <AppContent onShowToast={handleToast} />
-      <Toast toasts={toasts} onDismiss={handleDismissToast} />
-    </CartProvider>
+    <AdminProvider onToast={handleToast}>
+      <CartProvider onToast={handleToast}>
+        <AppContent onShowToast={handleToast} />
+        <Toast toasts={toasts} onDismiss={handleDismissToast} />
+      </CartProvider>
+    </AdminProvider>
   );
 }
-

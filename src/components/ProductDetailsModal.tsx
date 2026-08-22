@@ -12,11 +12,13 @@ import {
   Plus,
   Minus,
   CheckCircle2,
-  ExternalLink
+  ExternalLink,
+  Edit3
 } from 'lucide-react';
 import { Medicine } from '../types';
 import { formatCurrency, calculateDiscount } from '../utils/formatters';
 import { useCart } from '../context/CartContext';
+import { useAdmin } from '../context/AdminContext';
 import { MedicineImage } from './MedicineImage';
 
 interface ProductDetailsModalProps {
@@ -33,6 +35,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
   onSelectAlternative,
 }) => {
   const { addToCart, getItemQuantity } = useCart();
+  const { isAdminLoggedIn, openEditModal } = useAdmin();
   const [selectedQty, setSelectedQty] = useState(1);
 
   if (!medicine) return null;
@@ -55,6 +58,10 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
     setSelectedQty(1);
   };
 
+  const handleAdminEdit = () => {
+    openEditModal(medicine);
+  };
+
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6">
       {/* Backdrop */}
@@ -68,7 +75,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
         
         {/* Header */}
         <div className="flex items-center justify-between p-6 pb-4 border-b border-slate-100 bg-slate-50/50">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-800 border border-teal-200">
               {medicine.category}
             </span>
@@ -77,6 +84,17 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
                 <span>Rx Required</span>
               </span>
+            )}
+            {isAdminLoggedIn && (
+              <button
+                type="button"
+                onClick={handleAdminEdit}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-900 text-teal-300 hover:bg-slate-800 transition-colors border border-slate-700 cursor-pointer shadow-2xs"
+                id="modal-admin-edit-btn"
+              >
+                <Edit3 className="w-3 h-3" />
+                <span>Edit Medicine Info & Image</span>
+              </button>
             )}
           </div>
           <button
@@ -94,9 +112,9 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
           {/* Main Info Hero */}
           <div className="flex flex-col sm:flex-row gap-6 items-start">
             
-            {/* Visual preview box with Real Pharma Image */}
-            <div className="w-full sm:w-44 h-44 shrink-0">
-              <MedicineImage medicine={medicine} size="full" className="h-44 w-full shadow-xs" />
+            {/* Visual preview box with Real Pharma Packaging */}
+            <div className="w-full sm:w-60 h-48 shrink-0">
+              <MedicineImage medicine={medicine} size="full" className="h-48 w-full shadow-sm" />
             </div>
 
             {/* Title, Brand, Salt */}
