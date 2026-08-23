@@ -36,8 +36,8 @@ export const DemoCheckout: React.FC<DemoCheckoutProps> = ({
     mobile: '9445209922',
     email: 'aravind.sharma@apexhealthcare.org',
     address: 'Apex Critical Care & Multi-Specialty Centre, 42 Health Park Avenue',
-    city: 'Mumbai',
-    pincode: '400001',
+    city: 'Chennai',
+    pincode: '600024',
     institutionType: 'Hospital / Critical Care Unit',
     notes: 'Urgent hospital stock procurement'
   });
@@ -275,7 +275,7 @@ export const DemoCheckout: React.FC<DemoCheckoutProps> = ({
                   type="text"
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                  placeholder="e.g. Mumbai"
+                  placeholder="e.g. Chennai"
                   className={`w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 border rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30 ${
                     formErrors.city ? 'border-red-500' : 'border-slate-200'
                   }`}

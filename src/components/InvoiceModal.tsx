@@ -79,9 +79,9 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, onClose }) =>
           <div>
             <div class="section-title">Catalogue Dispatcher</div>
             <div><strong>NEW PHARMA WORLD Logistics Depot</strong></div>
-            <div>Institutional Healthcare Division</div>
-            <div>Depot Road, Kurla West</div>
-            <div>Mumbai, Maharashtra - 400070</div>
+            <div>No:19/2, (Old No.24/2), 2nd floor, Vellalar St</div>
+            <div>opp. to The Best Hospital, Gangai Amman Colony</div>
+            <div>Kodambakkam, Chennai, Tamil Nadu - 600024</div>
             <div>Helpline: +91 94452 09922</div>
             <div>Email: orders@newpharmaworld.com</div>
           </div>
@@ -257,11 +257,11 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, onClose }) =>
                 <span>Catalogue Dispatch Facility</span>
               </div>
               <div className="font-bold text-sm text-slate-900">NEW PHARMA WORLD Logistics Depot</div>
-              <div className="text-slate-600">Institutional Healthcare & Critical Supply Hub</div>
-              <div className="text-slate-600">Plot 12-A, Pharma Zone, Kurla West</div>
-              <div className="text-slate-600 font-medium">Mumbai, Maharashtra - 400070</div>
+              <div className="text-slate-600">No:19/2, (Old No.24/2), 2nd floor, Vellalar St</div>
+              <div className="text-slate-600">opp. to The Best Hospital, Gangai Amman Colony</div>
+              <div className="text-slate-600 font-medium">Kodambakkam, Chennai, Tamil Nadu - 600024</div>
               <div className="text-slate-500 pt-1">
-                Licence: <span className="font-mono text-slate-800">20B/21B-MH-MUM-2026</span>
+                Licence: <span className="font-mono text-slate-800">20B/21B-TN-CHN-600024</span>
               </div>
             </div>
           </div>

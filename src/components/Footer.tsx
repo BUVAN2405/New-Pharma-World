@@ -129,7 +129,9 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="space-y-2.5 text-xs text-teal-100/70">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                <span>Central Logistics Depot, Kurla West, Mumbai, Maharashtra 400070</span>
+                <span className="leading-relaxed">
+                  No:19/2, (Old No.24/2), 2nd floor, Vellalar St, opp. to The Best Hospital, Gangai Amman Colony, Kodambakkam, Chennai, Greater Chennai, Tamil Nadu 600024
+                </span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-teal-400 shrink-0" />
