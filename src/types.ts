@@ -11,6 +11,7 @@ export interface Medicine {
   packSize?: string;
   requiresPrescription: boolean;
   inStock: boolean;
+  stockQuantity: number;
   neutralDescription?: string;
   storage?: string;
   imageUrl?: string;

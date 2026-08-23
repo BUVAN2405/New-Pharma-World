@@ -1,6 +1,6 @@
 import { Medicine, CategoryInfo } from '../types';
 
-export const MEDICINES_DATASET: Medicine[] = [
+const RAW_MEDICINES_DATASET: Omit<Medicine, 'stockQuantity'>[] = [
   // ==========================================
   // CARDIOLOGY & CRITICAL CARE
   // ==========================================
@@ -748,6 +748,15 @@ export const MEDICINES_DATASET: Medicine[] = [
     imageUrl: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&auto=format&fit=crop&q=80"
   }
 ];
+
+export const MEDICINES_DATASET: Medicine[] = RAW_MEDICINES_DATASET.map((m, idx) => {
+  const defaultQty = m.inStock !== false ? 30 + ((m.id * 13) % 70) : 0;
+  return {
+    ...m,
+    stockQuantity: defaultQty,
+    inStock: defaultQty > 0,
+  };
+});
 
 export const CATEGORY_DEFINITIONS: Record<string, CategoryInfo> = {
   "Cardiology & Critical Care": {

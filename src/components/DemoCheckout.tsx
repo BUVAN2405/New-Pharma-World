@@ -14,6 +14,7 @@ import {
   ShoppingBag
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAdmin } from '../context/AdminContext';
 import { CustomerDetails, DemoOrder } from '../types';
 import { formatCurrency, generateDemoOrderId, formatDate } from '../utils/formatters';
 import { MedicineImage } from './MedicineImage';
@@ -28,6 +29,7 @@ export const DemoCheckout: React.FC<DemoCheckoutProps> = ({
   onOrderGenerated,
 }) => {
   const { cart, subtotal, mrpTotal, totalDiscount, clearCart } = useCart();
+  const { deductPurchasedStock } = useAdmin();
 
   const [formData, setFormData] = useState<CustomerDetails>({
     fullName: 'Dr. Aravind Sharma',
@@ -61,7 +63,7 @@ export const DemoCheckout: React.FC<DemoCheckoutProps> = ({
 
     setIsSubmitting(true);
 
-    // Instant billing invoice generation
+    // Instant billing invoice generation and stock deduction
     setTimeout(() => {
       const orderId = generateDemoOrderId();
       const newOrder: DemoOrder = {
@@ -75,6 +77,9 @@ export const DemoCheckout: React.FC<DemoCheckoutProps> = ({
         total: subtotal,
         status: 'ORDER CONFIRMED',
       };
+
+      // Automatically reduce the store inventory for all purchased items across categories
+      deductPurchasedStock(cart);
 
       clearCart();
       setIsSubmitting(false);

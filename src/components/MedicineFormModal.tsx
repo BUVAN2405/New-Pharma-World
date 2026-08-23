@@ -62,6 +62,7 @@ export const MedicineFormModal: React.FC<MedicineFormModalProps> = ({
     category: 'Cardiology & Critical Care',
     mrp: 500,
     rate: 450,
+    stockQuantity: 50,
     dosageForm: 'Injection PFS',
     strength: '40mg / 0.4ml',
     packSize: '1 Pre-Filled Syringe',
@@ -76,12 +77,17 @@ export const MedicineFormModal: React.FC<MedicineFormModalProps> = ({
   const [isCustomCategory, setIsCustomCategory] = useState(false);
   const [imageType, setImageType] = useState<'svg' | 'url' | 'upload'>('svg');
   const [urlInput, setUrlInput] = useState('');
-  const [previewError, setPreviewError] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Sync form when initialData changes
   useEffect(() => {
+    setFormError(null);
     if (initialData && mode === 'edit') {
+      const stockQty = typeof initialData.stockQuantity === 'number' 
+        ? initialData.stockQuantity 
+        : (initialData.inStock !== false ? 50 : 0);
+
       setFormData({
         productName: initialData.productName,
         brandName: initialData.brandName,
@@ -89,11 +95,12 @@ export const MedicineFormModal: React.FC<MedicineFormModalProps> = ({
         category: initialData.category,
         mrp: initialData.mrp,
         rate: initialData.rate,
+        stockQuantity: stockQty,
         dosageForm: initialData.dosageForm || 'Vial',
         strength: initialData.strength || '',
         packSize: initialData.packSize || '',
         requiresPrescription: initialData.requiresPrescription ?? true,
-        inStock: initialData.inStock ?? true,
+        inStock: stockQty > 0 && (initialData.inStock ?? true),
         neutralDescription: initialData.neutralDescription || '',
         storage: initialData.storage || 'Store below 25°C.',
         imageUrl: initialData.imageUrl || '',
@@ -122,6 +129,7 @@ export const MedicineFormModal: React.FC<MedicineFormModalProps> = ({
         category: 'Cardiology & Critical Care',
         mrp: 500,
         rate: 450,
+        stockQuantity: 50,
         dosageForm: 'Injection PFS',
         strength: '40mg / 0.4ml',
         packSize: '1 Pre-Filled Syringe',
@@ -190,27 +198,37 @@ export const MedicineFormModal: React.FC<MedicineFormModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
 
     if (!formData.productName.trim()) {
-      alert('Product Name is required.');
+      setFormError('Product Name is required.');
       return;
     }
     if (!formData.brandName.trim()) {
-      alert('Manufacturer / Brand Name is required.');
+      setFormError('Manufacturer / Brand Name is required.');
       return;
     }
     if (!formData.salt.trim()) {
-      alert('Active Formulation Salt is required.');
+      setFormError('Active Formulation Salt is required.');
       return;
     }
+
+    const safeMrp = Math.max(0.01, isNaN(Number(formData.mrp)) ? 100 : Number(formData.mrp));
+    const safeRate = Math.max(0.01, isNaN(Number(formData.rate)) ? 90 : Number(formData.rate));
+    const safeStock = Math.max(0, isNaN(Number(formData.stockQuantity)) ? 0 : Math.floor(Number(formData.stockQuantity)));
 
     const finalCategory = isCustomCategory ? (customCategory.trim() || 'General Medicine') : formData.category;
 
     const payload: Omit<Medicine, 'id'> = {
       ...formData,
+      productName: formData.productName.trim(),
+      brandName: formData.brandName.trim(),
+      salt: formData.salt.trim(),
       category: finalCategory,
-      mrp: Number(formData.mrp),
-      rate: Number(formData.rate),
+      mrp: safeMrp,
+      rate: safeRate,
+      stockQuantity: safeStock,
+      inStock: safeStock > 0 && (formData.inStock ?? true),
       imageUrl: imageType === 'svg' ? '' : formData.imageUrl,
     };
 
@@ -261,6 +279,12 @@ export const MedicineFormModal: React.FC<MedicineFormModalProps> = ({
 
         {/* Scrollable Form Content */}
         <form onSubmit={handleSubmit} className="overflow-y-auto p-6 space-y-6 flex-1">
+          {formError && (
+            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+              <span>{formError}</span>
+            </div>
+          )}
           
           {/* TOP SECTION: IMAGE & PACKAGING MANAGEMENT */}
           <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-5">
@@ -538,6 +562,38 @@ export const MedicineFormModal: React.FC<MedicineFormModalProps> = ({
                 </span>
               )}
             </div>
+
+            {/* Stock Quantity (Units in Inventory) */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                Warehouse Stock Quantity (Units) *
+              </label>
+              <input
+                type="number"
+                min="0"
+                step="1"
+                required
+                value={formData.stockQuantity ?? 0}
+                onChange={(e) => {
+                  const qty = Math.max(0, parseInt(e.target.value, 10) || 0);
+                  setFormData((prev) => ({
+                    ...prev,
+                    stockQuantity: qty,
+                    inStock: qty > 0,
+                  }));
+                }}
+                className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 font-bold text-slate-900"
+                id="input-stock-quantity"
+                placeholder="e.g. 50"
+              />
+              <span className="text-[11px] text-slate-500 mt-1 block">
+                {(formData.stockQuantity ?? 0) > 0 ? (
+                  <span className="text-emerald-700 font-medium">✓ Available in store ({(formData.stockQuantity ?? 0)} units)</span>
+                ) : (
+                  <span className="text-rose-600 font-semibold">⚠ Out of Stock (0 units)</span>
+                )}
+              </span>
+            </div>
           </div>
 
           {/* TOGGLES: Prescription & Stock */}
@@ -572,14 +628,21 @@ export const MedicineFormModal: React.FC<MedicineFormModalProps> = ({
                   Immediate Inventory Status
                 </span>
                 <span className="text-[11px] text-slate-500 block mt-0.5">
-                  {formData.inStock ? 'In Stock (Available for ordering)' : 'Out of Stock (Disabled)'}
+                  {formData.inStock ? `In Stock (${formData.stockQuantity || 0} units)` : 'Out of Stock (Disabled for users)'}
                 </span>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
                   checked={formData.inStock}
-                  onChange={(e) => handleChange('inStock', e.target.checked)}
+                  onChange={(e) => {
+                    const newInStock = e.target.checked;
+                    setFormData((prev) => ({
+                      ...prev,
+                      inStock: newInStock,
+                      stockQuantity: newInStock ? (prev.stockQuantity > 0 ? prev.stockQuantity : 45) : 0,
+                    }));
+                  }}
                   className="sr-only peer"
                 />
                 <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>

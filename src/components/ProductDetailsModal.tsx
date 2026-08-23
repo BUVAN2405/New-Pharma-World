@@ -41,6 +41,10 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
   if (!medicine) return null;
 
   const inCartQty = getItemQuantity(medicine.id);
+  const stockAvailable = typeof medicine.stockQuantity === 'number' ? medicine.stockQuantity : (medicine.inStock ? 50 : 0);
+  const remainingPurchasable = Math.max(0, stockAvailable - inCartQty);
+  const isOutOfStock = stockAvailable <= 0 || !medicine.inStock;
+
   const { discountAmount, discountPercentage } = calculateDiscount(
     medicine.mrp,
     medicine.rate
@@ -54,7 +58,8 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
   );
 
   const handleAddToCart = () => {
-    addToCart(medicine, selectedQty);
+    if (isOutOfStock || remainingPurchasable <= 0) return;
+    addToCart(medicine, Math.min(selectedQty, remainingPurchasable));
     setSelectedQty(1);
   };
 
@@ -135,6 +140,31 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                   Strength: <span className="font-semibold text-slate-800">{medicine.strength}</span>
                 </div>
               )}
+
+              {/* Real-time Inventory Status */}
+              <div className="pt-2">
+                {isOutOfStock ? (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                    <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                    <span>Out of Stock (0 units remaining)</span>
+                  </span>
+                ) : stockAvailable <= 10 ? (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                    <span className="w-2 h-2 rounded-full bg-amber-500" />
+                    <span>Low Stock: Only {stockAvailable} units left in store</span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <span>Live Stock: {stockAvailable} units available in inventory</span>
+                  </span>
+                )}
+                {inCartQty > 0 && (
+                  <span className="ml-2 text-xs text-slate-500 font-medium">
+                    ({inCartQty} already in your cart)
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
@@ -161,37 +191,46 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
 
             {/* Quantity Selector + Add Button + WhatsApp Inquiry */}
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-              <div className="flex items-center bg-white border border-slate-200 rounded-xl p-1 shadow-2xs">
-                <button
-                  type="button"
-                  onClick={() => setSelectedQty(Math.max(1, selectedQty - 1))}
-                  className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
-                  aria-label="Decrease quantity"
-                >
-                  <Minus className="w-3.5 h-3.5" />
-                </button>
-                <span className="w-10 text-center font-bold text-sm text-slate-800">
-                  {selectedQty}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedQty(selectedQty + 1)}
-                  className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
-                  aria-label="Increase quantity"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                </button>
-              </div>
+              {!isOutOfStock && remainingPurchasable > 0 && (
+                <div className="flex items-center bg-white border border-slate-200 rounded-xl p-1 shadow-2xs">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedQty(Math.max(1, selectedQty - 1))}
+                    className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+                    aria-label="Decrease quantity"
+                  >
+                    <Minus className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="w-10 text-center font-bold text-sm text-slate-800">
+                    {selectedQty}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedQty(Math.min(remainingPurchasable, selectedQty + 1))}
+                    disabled={selectedQty >= remainingPurchasable}
+                    className="w-8 h-8 rounded-lg hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+                    aria-label="Increase quantity"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
 
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className="flex-1 sm:flex-initial px-5 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-sm transition-all shadow-xs flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
-                id="modal-add-to-cart-btn"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Add to Cart ({formatCurrency(medicine.rate * selectedQty)})</span>
-              </button>
+              {isOutOfStock || remainingPurchasable <= 0 ? (
+                <div className="px-5 py-3 bg-slate-200 text-slate-500 rounded-xl font-bold text-sm">
+                  {isOutOfStock ? 'Currently Out of Stock' : 'Maximum in Cart'}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  className="flex-1 sm:flex-initial px-5 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-sm transition-all shadow-xs flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                  id="modal-add-to-cart-btn"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Add to Cart ({formatCurrency(medicine.rate * selectedQty)})</span>
+                </button>
+              )}
 
               <a
                 href={`https://wa.me/919445209922?text=${encodeURIComponent(`Hello, I would like to inquire about availability and bulk pricing for ${medicine.productName} (${medicine.brandName} - Salt: ${medicine.salt}).`)}`}

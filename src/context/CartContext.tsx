@@ -54,22 +54,42 @@ export const CartProvider: React.FC<{
   };
 
   const addToCart = (medicine: Medicine, quantity = 1) => {
+    const maxStock = typeof medicine.stockQuantity === 'number' ? medicine.stockQuantity : (medicine.inStock ? 50 : 0);
+    
+    if (maxStock <= 0 || !medicine.inStock) {
+      if (onToast) {
+        onToast('remove', 'Item Out of Stock', `"${medicine.productName}" is currently out of stock.`);
+      }
+      return;
+    }
+
+    const currentQty = getItemQuantity(medicine.id);
+    if (currentQty >= maxStock) {
+      if (onToast) {
+        onToast('info', 'Stock Limit Reached', `Only ${maxStock} units of "${medicine.productName}" are available in stock.`);
+      }
+      return;
+    }
+
+    const qtyToAdd = Math.min(quantity, maxStock - currentQty);
+
     setCart((prev) => {
       const existingIndex = prev.findIndex((item) => item.medicine.id === medicine.id);
       if (existingIndex > -1) {
         const updated = [...prev];
         updated[existingIndex] = {
           ...updated[existingIndex],
-          quantity: updated[existingIndex].quantity + quantity,
+          medicine: { ...medicine }, // keep latest medicine info
+          quantity: updated[existingIndex].quantity + qtyToAdd,
         };
         return updated;
       } else {
-        return [...prev, { medicine, quantity }];
+        return [...prev, { medicine, quantity: qtyToAdd }];
       }
     });
 
     if (onToast) {
-      onToast('success', 'Added to Cart', `${medicine.productName} (${medicine.brandName}) added to cart.`);
+      onToast('success', 'Added to Cart', `${medicine.productName} (${qtyToAdd} units added · ${maxStock - (currentQty + qtyToAdd)} remaining).`);
     }
   };
 
@@ -87,7 +107,16 @@ export const CartProvider: React.FC<{
       return prev
         .map((item) => {
           if (item.medicine.id === medicineId) {
+            const maxStock = typeof item.medicine.stockQuantity === 'number' ? item.medicine.stockQuantity : 50;
             const newQty = item.quantity + delta;
+            
+            if (newQty > maxStock) {
+              if (onToast) {
+                onToast('info', 'Maximum Stock Limit', `Only ${maxStock} units of "${item.medicine.productName}" are available in stock.`);
+              }
+              return item;
+            }
+
             return newQty > 0 ? { ...item, quantity: newQty } : null;
           }
           return item;
@@ -102,9 +131,14 @@ export const CartProvider: React.FC<{
       return;
     }
     setCart((prev) =>
-      prev.map((item) =>
-        item.medicine.id === medicineId ? { ...item, quantity: qty } : item
-      )
+      prev.map((item) => {
+        if (item.medicine.id === medicineId) {
+          const maxStock = typeof item.medicine.stockQuantity === 'number' ? item.medicine.stockQuantity : 50;
+          const clampedQty = Math.min(qty, maxStock);
+          return { ...item, quantity: clampedQty };
+        }
+        return item;
+      })
     );
   };
 

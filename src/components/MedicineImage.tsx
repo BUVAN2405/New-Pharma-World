@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { Medicine } from '../types';
+import { sanitizeImageUrl } from '../utils/security';
 
 interface MedicineImageProps {
   medicine: Medicine;
@@ -15,6 +16,8 @@ export const MedicineImage: React.FC<MedicineImageProps> = ({
   size = 'md',
   showBadge = true,
 }) => {
+  const [imageLoadError, setImageLoadError] = useState(false);
+  const safeCustomUrl = sanitizeImageUrl(medicine.imageUrl);
   // Determine color scheme based on category, salt, or brand
   const getColorTheme = () => {
     const cat = (medicine.category || '').toLowerCase();
@@ -100,7 +103,7 @@ export const MedicineImage: React.FC<MedicineImageProps> = ({
     full: 'h-full w-full min-h-[180px]',
   }[size];
 
-  // Render SVG Packaging Mockup
+  // Render Custom Image or SVG Packaging Mockup
   return (
     <div
       className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-slate-50 via-slate-100/90 to-slate-200/80 border border-slate-200/80 flex items-center justify-center group/img select-none ${sizeClasses} ${className}`}
@@ -110,12 +113,21 @@ export const MedicineImage: React.FC<MedicineImageProps> = ({
       <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:12px_12px] opacity-40" />
       <div className="absolute top-0 right-0 w-32 h-32 bg-white/40 rounded-full blur-2xl pointer-events-none" />
 
-      {/* SVG REALISTIC PACKAGING GRAPHIC */}
-      <svg
-        viewBox="0 0 320 180"
-        className="w-full h-full object-contain filter drop-shadow-sm transition-transform duration-300 group-hover/img:scale-[1.03]"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+      {safeCustomUrl && !imageLoadError ? (
+        <img
+          src={safeCustomUrl}
+          alt={medicine.productName}
+          referrerPolicy="no-referrer"
+          onError={() => setImageLoadError(true)}
+          className="w-full h-full object-contain p-2 filter drop-shadow-sm transition-transform duration-300 group-hover/img:scale-[1.03]"
+        />
+      ) : (
+        /* SVG REALISTIC PACKAGING GRAPHIC */
+        <svg
+          viewBox="0 0 320 180"
+          className="w-full h-full object-contain filter drop-shadow-sm transition-transform duration-300 group-hover/img:scale-[1.03]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
         <defs>
           {/* Box Gradients */}
           <linearGradient id={`box-front-${medicine.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -536,7 +548,8 @@ export const MedicineImage: React.FC<MedicineImageProps> = ({
             </text>
           </g>
         )}
-      </svg>
+        </svg>
+      )}
 
       {/* Floating Badges */}
       {showBadge && medicine.requiresPrescription && (

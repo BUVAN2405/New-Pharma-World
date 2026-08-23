@@ -81,10 +81,30 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
           {medicine.productName}
         </h4>
 
-        {/* Active Salt */}
-        <p className="text-xs text-slate-500 mb-3 truncate">
+        {/* Active Salt & Real-time Stock Indicator */}
+        <p className="text-xs text-slate-500 mb-2 truncate">
           Salt: <span className="text-slate-700 font-medium">{medicine.salt}</span>
         </p>
+
+        {/* Stock Status Badge */}
+        <div className="mb-3 flex items-center gap-1.5">
+          {(!medicine.inStock || (medicine.stockQuantity !== undefined && medicine.stockQuantity <= 0)) ? (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+              Out of Stock
+            </span>
+          ) : medicine.stockQuantity <= 10 ? (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+              Only {medicine.stockQuantity} left in stock
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-50 text-slate-600 border border-slate-200/70">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              {medicine.stockQuantity} in stock
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Pricing & Add to Cart Action */}
@@ -101,29 +121,40 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
         </div>
 
         {/* Add Button */}
-        <button
-          type="button"
-          onClick={handleAddToCartClick}
-          className={`h-9 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer ${
-            quantityInCart > 0
-              ? 'bg-teal-700 text-white hover:bg-teal-800'
-              : 'bg-teal-600 hover:bg-teal-700 text-white shadow-xs'
-          }`}
-          id={`add-to-cart-btn-${medicine.id}`}
-          title="Add to Cart"
-        >
-          {quantityInCart > 0 ? (
-            <>
-              <Check className="w-3.5 h-3.5" />
-              <span>({quantityInCart})</span>
-            </>
-          ) : (
-            <>
-              <Plus className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Add</span>
-            </>
-          )}
-        </button>
+        {(!medicine.inStock || (medicine.stockQuantity !== undefined && medicine.stockQuantity <= 0)) ? (
+          <button
+            type="button"
+            disabled
+            className="h-9 px-3 rounded-xl text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed flex items-center justify-center opacity-70"
+            title="Item currently out of stock"
+          >
+            Out of Stock
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleAddToCartClick}
+            className={`h-9 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer ${
+              quantityInCart > 0
+                ? 'bg-teal-700 text-white hover:bg-teal-800'
+                : 'bg-teal-600 hover:bg-teal-700 text-white shadow-xs'
+            }`}
+            id={`add-to-cart-btn-${medicine.id}`}
+            title="Add to Cart"
+          >
+            {quantityInCart > 0 ? (
+              <>
+                <Check className="w-3.5 h-3.5" />
+                <span>({quantityInCart})</span>
+              </>
+            ) : (
+              <>
+                <Plus className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Add</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
     </div>
   );

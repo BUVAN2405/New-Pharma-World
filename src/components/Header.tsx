@@ -62,12 +62,9 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center gap-8">
             <button
               onClick={() => onNavigate('home')}
-              className="flex items-center gap-2 sm:gap-2.5 text-left group focus:outline-none cursor-pointer"
+              className="flex items-center text-left group focus:outline-none cursor-pointer"
               id="brand-logo-btn"
             >
-              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold shadow-xs group-hover:bg-teal-700 transition-colors shrink-0">
-                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              </div>
               <div className="flex items-baseline gap-1.5 min-w-0">
                 <span className="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 font-['Outfit',sans-serif] truncate">
                   NEW PHARMA <span className="text-teal-600 font-black">WORLD</span>
